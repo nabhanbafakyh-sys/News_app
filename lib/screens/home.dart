@@ -22,7 +22,14 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Top Headlines', style: TextStyle(color: Colors.black)),
+        title: Text(
+          'Top Headlines',
+          style: TextStyle(
+            color: Colors.black,
+            fontSize: 30,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         actions: [
           Icon(Icons.search, color: Colors.black),
           SizedBox(width: 10),
@@ -34,9 +41,9 @@ class _HomeScreenState extends State<HomeScreen> {
         future: newsFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(child: CircularProgressIndicator());
           } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text('No news available'));
+            return Center(child: Text('No news available'));
           }
           final news = snapshot.data!;
           return ListView.builder(
@@ -78,7 +85,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           SizedBox(height: 4),
                           Text(
                             article.source,
-                            style: TextStyle(color: Colors.grey),
+                            style: TextStyle(color: Colors.black),
                           ),
                         ],
                       ),
