@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:news_api/screens/home.dart';
+import 'package:news_api/home/home.dart';
 
 void main(List<String> args) {
   runApp(MyApp());
