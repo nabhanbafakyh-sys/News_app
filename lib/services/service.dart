@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import '../models/news_api_model.dart';
+import '../models/news_article.dart';
 
 class NewsService {
   static const String _apiKey = '344f0102e47346e7b26c16490ff50439';

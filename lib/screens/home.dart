@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:news_api/models/news_api_model.dart';
+import 'package:news_api/models/news_article.dart';
 import 'package:news_api/services/service.dart';
 
 class HomeScreen extends StatefulWidget {
