@@ -7,14 +7,16 @@ part of 'news_article.dart';
 // **************************************************************************
 
 NewsArticle _$NewsArticleFromJson(Map<String, dynamic> json) => NewsArticle(
-  title: json['title'] as String,
-  source: json['source'] as String,
-  imageUrl: json['imageUrl'] as String?,
+  title: json['title'] as String?,
+  imageUrl: json['urlToImage'] as String?,
+  sourceName: NewsArticle._sourceNameFromJson(
+    json['sourceName'] as Map<String, dynamic>?,
+  ),
 );
 
 Map<String, dynamic> _$NewsArticleToJson(NewsArticle instance) =>
     <String, dynamic>{
       'title': instance.title,
-      'source': instance.source,
-      'imageUrl': instance.imageUrl,
+      'urlToImage': instance.imageUrl,
+      'sourceName': instance.sourceName,
     };

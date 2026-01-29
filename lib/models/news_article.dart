@@ -4,14 +4,22 @@ part 'news_article.g.dart';
 
 @JsonSerializable()
 class NewsArticle {
-  final String title;
-  final String source;
+  final String? title;
+
+  @JsonKey(name: 'urlToImage')
   final String? imageUrl;
 
-  NewsArticle({required this.title, required this.source, this.imageUrl});
+  @JsonKey(fromJson: _sourceNameFromJson)
+  final String? sourceName;
+
+  NewsArticle({this.title, this.imageUrl, this.sourceName});
 
   factory NewsArticle.fromJson(Map<String, dynamic> json) =>
       _$NewsArticleFromJson(json);
 
   Map<String, dynamic> toJson() => _$NewsArticleToJson(this);
+
+  static String? _sourceNameFromJson(Map<String, dynamic>? source) {
+    return source?['name'];
+  }
 }
